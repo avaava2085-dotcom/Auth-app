@@ -38,7 +38,7 @@ const Login = () => {
         })
     }
 
-    const { data:user, isLoading, isError, error } = useQuery({
+    const { data: user, isLoading, isError, error } = useQuery({
         queryKey: ["user"],
         queryFn: async () => {
             const response = await api.get("/auth/me")
@@ -48,10 +48,10 @@ const Login = () => {
     })
 
     const handleLogout = () => {
-    localStorage.removeItem("accessToken")
-    localStorage.removeItem("refreshToken")
-    setIsLoggedIn(false)
-}
+        localStorage.removeItem("accessToken")
+        localStorage.removeItem("refreshToken")
+        setIsLoggedIn(false)
+    }
 
     if (mutation.isPending) return (<p><div className="flex justify-center items-center min-h-screen">
         <ClipLoader color="#ffffff" size={50} />
@@ -65,25 +65,28 @@ const Login = () => {
     return (
         <>
             {!isLoggedIn ? (
-                <div class="flex justify-center items-center min-h-screen">
-                    <form onSubmit={handleForm} class="flex flex-col w-sm text-white gap-5 bg-white/10 backdrop-blur-xl border border-white/30 rounded-4xl p-10 shadow-xl ">
+                <div className="flex justify-center items-center min-h-screen">
+                    <form onSubmit={handleForm} class="flex flex-col w-[calc(100%-2rem)] max-w-sm text-white gap-5 bg-white/10 backdrop-blur-xl border border-white/30 rounded-4xl p-10 shadow-xl ">
                         <input
                             value={username}
                             onChange={(e) => setUsername(e.target.value)}
-                            placeholder="username" class="text-center bg-white/20 backdrop-blur-xl border border-white/30 rounded-4xl p-1.5 shadow-xl" />
+                            placeholder="username" className="text-center bg-white/20 backdrop-blur-xl border border-white/30 rounded-4xl p-1.5 shadow-xl" />
                         <input
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             placeholder="password"
-                            type="password" class=" text-center bg-white/20 backdrop-blur-xl border border-white/30 rounded-4xl p-1.5 shadow-xl" />
-                        <button type="submit" class="bg-[#7138F5]  border border-white/30 rounded-4xl p-1.5 shadow-xl">Login</button>
+                            type="password" className=" text-center bg-white/20 backdrop-blur-xl border border-white/30 rounded-4xl p-1.5 shadow-xl" />
+                        <button type="submit" className="bg-[#7138F5]  border border-white/30 rounded-4xl p-1.5 shadow-xl">Login</button>
                     </form>
                 </div>
             ) : (
-                <section class="flex justify-center items-center min-h-screen">
-                    <div class="bg-white/10 backdrop-blur-xl border border-white/30 rounded-4xl p-20 shadow-xl">
-                        <p class="text-white text-2xl">wellcome back , {user.firstName}!</p>
-                        <button class="bg-[#7138F5] border border-white/30 rounded-4xl p-1.5 shadow-xl text-base text-white mt-5" onClick={handleLogout}>Logout</button>
+                <section className="flex justify-center items-center min-h-screen">
+                    <div className="bg-white/10 backdrop-blur-xl border border-white/30 rounded-4xl p-6 sm:p-10 md:p-20 shadow-xl w-[calc(100%-2rem)] max-w-xl">
+
+                        <p className="text-white text-xl sm:text-2xl">wellcome back , {user.firstName}!
+                        </p>
+
+                        <button className="bg-[#7138F5] border border-white/30 rounded-4xl p-1.5 shadow-xl text-base text-white mt-5" onClick={handleLogout}>Logout</button>
                     </div>
                 </section>
             )
